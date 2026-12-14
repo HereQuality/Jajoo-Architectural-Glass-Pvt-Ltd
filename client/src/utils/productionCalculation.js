@@ -187,7 +187,7 @@ function computeBatchRowScheduleCalcs(rows, shiftOnTime, shiftOffTime) {
       workingScheduleMin,
       // Standard OEE Planned Production Time — see server
       // productionCalculation.service.js's 2026-09-11 note.
-      plannedProductionMin: Math.max(0, workingScheduleMin - num(row.plannedDowntimeMin)), // 2026-11-24: Availability denominator = WST − Planned Downtime (server mirror)
+      plannedProductionMin: Math.max(0, workingScheduleMin - num(row.plannedDowntimeMin) - lunchMin), // 2026-12-14: Availability denominator = WST − Planned Downtime − Lunch (server mirror)
       lunchMin,
       totalStoppageMin,
       // 2026-11-24: Production Qty × Standard Time (server mirror).

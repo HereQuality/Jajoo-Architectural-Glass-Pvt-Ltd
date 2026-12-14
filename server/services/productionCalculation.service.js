@@ -399,7 +399,11 @@ function computeRowCalculations(row, shiftOnTime, shiftOffTime, isFirst = true, 
   // of machine time and shift time) minus Planned Downtime — Planned
   // Downtime is removed from the Availability Ratio only; Total Stoppage and
   // Lunch come off the numerator (AWT).
-  const plannedProductionMin = Math.max(0, workingScheduleMin - num(row.plannedDowntimeMin));
+  // 2026-12-14: Lunch is ALSO removed from the denominator — lunch (counted
+  // only when this row fully covers the lunch window) is an exceptional,
+  // planned break and must not lower Availability. With no unplanned
+  // stoppage, Availability is therefore 100%.
+  const plannedProductionMin = Math.max(0, workingScheduleMin - num(row.plannedDowntimeMin) - lunchMin);
   const availabilityRatio = plannedProductionMin > 0 ? Math.min(1, availableWorkingMin / plannedProductionMin) : null;
 
   // Performance = Effective Run ÷ Available Working Time (= Production Qty ÷

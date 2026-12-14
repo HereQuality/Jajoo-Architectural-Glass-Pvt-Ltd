@@ -102,7 +102,7 @@ const CALC_COLUMNS = [
     key: "availabilityRatio",
     label: "Availability Ratio",
     unit: "",
-    formula: "Availability Ratio = Available Working Time ÷ (Working Schedule Time − Planned Downtime), where Working Schedule Time is the bigger of this row's machine ON/OFF time and the Shift ON/OFF time, and Available Working Time = Working Schedule Time − Total Stoppage − Lunch (Lunch only when this row fully covers the lunch window). Planned Downtime is removed from the Availability Ratio only (NA if the denominator is 0) — per row",
+    formula: "Availability Ratio = Available Working Time ÷ (Working Schedule Time − Planned Downtime − Lunch), where Working Schedule Time is the bigger of this row's machine ON/OFF time and the Shift ON/OFF time, and Available Working Time = Working Schedule Time − Total Stoppage − Lunch (Lunch only when this row fully covers the lunch window). Planned Downtime and Lunch do not lower the Availability Ratio, so with no other stoppage it is 100% (NA if the denominator is 0) — per row",
   },
   {
     key: "performanceRatio",
